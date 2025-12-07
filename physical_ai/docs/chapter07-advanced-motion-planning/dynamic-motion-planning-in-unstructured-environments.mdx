@@ -1,0 +1,114 @@
+---
+id: dynamic-motion-planning-in-unstructured-environments
+title: "Dynamic Motion Planning: Navigating the Unpredictable World"
+---
+
+import Mermaid from '@theme/Mermaid';
+
+## The Ever-Changing Landscape: When Static Plans Fail
+
+Traditional motion planning (as discussed in previous modules) often assumes a static environment—one where obstacles remain fixed and predictable. However, the real world is rarely so obliging. Humans move, doors open and close, objects fall, and other robots operate in the same space. For robots to function autonomously and safely in such scenarios, they must be capable of **dynamic motion planning**: generating and executing paths in environments where obstacles, the robot itself, or even the goal may be changing over time.
+
+Dynamic motion planning introduces significant complexities:
+*   **Real-time Constraints:** Plans must be generated or updated fast enough to react to changes, often within milliseconds.
+*   **Uncertainty:** The future trajectories of dynamic obstacles are rarely known with perfect certainty. Robots must often predict human movements or make decisions under probabilistic assumptions.
+*   **Safety Criticality:** Collisions with moving obstacles, especially humans, are unacceptable. Safety must be guaranteed, or at least maximized, even in highly dynamic scenarios.
+*   **Computational Burden:** Re-planning an entire trajectory from scratch every few milliseconds is computationally expensive.
+
+This module will explore the advanced techniques that allow robots to navigate safely and effectively through unpredictable, unstructured environments alongside humans and other dynamic agents.
+
+<Mermaid chart={`
+graph TD;
+    subgraph Static Planning Loop
+        A[Map State (Static)] --> B(Path Planner);
+        B -->|Path| C(Robot Execution);
+    end
+
+    subgraph Dynamic Planning Loop
+        D[Sensor Data (Dynamic Obstacles)] --> E{Predict Obstacle Trajectories};
+        E --> F(Local Planner / Re-planner);
+        F -->|Collision-Free Path| G(Robot Execution);
+        G --> H[Constant Monitoring];
+        H --> D;
+    end
+
+    style F fill:#e3f2fd,stroke:#42a5f5,stroke-width:2px
+`} />
+
+---
+
+## Approaches to Dynamic Motion Planning
+
+Several strategies have been developed to address the challenges of dynamic environments, often building upon and extending static planning algorithms.
+
+### 1. Motion Planning with Moving Obstacles
+
+The simplest form of dynamic planning treats moving obstacles as time-varying entities.
+*   **Time-Parameterized C-Space:** Obstacles are represented not just by their geometry, but also by their future predicted trajectories. The robot then plans a path in a "C-space-time" domain, where each point (x, y, z, t) represents a potential configuration at a specific time.
+*   **A\* in C-Space-Time:** Grid-based search algorithms like A\* can be extended to search this 4D (or higher) space, ensuring that the robot's planned path does not intersect with any obstacle's predicted trajectory at any point in time. This is effective when obstacle trajectories are known and predictable.
+
+### 2. Replanning and Local Planning
+
+For highly dynamic or unpredictable environments, full re-planning in a global map is often too slow. Instead, robots use a combination of global and local planning.
+*   **Global Planner:** Plans a long-term, high-level path through the known static parts of the environment. This plan might be updated less frequently.
+*   **Local Planner:** Operates over a shorter time horizon and a smaller, local map around the robot. It continuously senses its immediate surroundings, detects dynamic obstacles, and generates short-term, collision-free maneuvers to follow the global path while avoiding local, dynamic threats.
+*   **Receding Horizon Planning:** A common paradigm where the local planner continuously re-plans by optimizing over a short future horizon, executing only the first part of the plan, and then re-planning again from the new state. This allows for continuous adaptation to new information.
+
+### 3. Kinodynamic Planning
+
+While geometric path planning ignores the robot's dynamics (velocity, acceleration limits), **kinodynamic planning** explicitly considers these constraints during the planning phase.
+*   **Goal:** Find a trajectory that is not only collision-free but also dynamically feasible for the robot.
+*   **Methods:** Often uses sampling-based methods like RRT\*, but extends the "extend" step to propagate dynamic motions (e.g., applying a specific torque for a short duration and simulating the resulting motion). This ensures that every segment of the planned trajectory is physically executable.
+*   **Applications:** Critical for high-speed robots, drones, and autonomous vehicles where ignoring dynamics would lead to unrealistic or dangerous plans.
+
+---
+
+## Dealing with Uncertainty: Prediction and Probabilistic Methods
+
+The future is uncertain, especially when it involves human movement. Dynamic motion planning must incorporate strategies to handle this inherent uncertainty.
+
+### 1. Obstacle Prediction
+
+*   **Rule-Based Prediction:** Simple models based on constant velocity or predefined behaviors (e.g., "pedestrians tend to follow sidewalks").
+*   **Learning-Based Prediction:** Using machine learning (e.g., LSTMs, deep neural networks) to learn complex human motion patterns from large datasets. These models can predict multiple plausible future trajectories for dynamic agents, along with their probabilities.
+*   **Intent Prediction:** Inferring a human's goal or intention (e.g., "this person is likely trying to cross the street") to improve trajectory prediction.
+
+### 2. Probabilistic Collision Checking
+
+Instead of assuming a deterministic future, probabilistic methods consider the likelihood of collisions.
+*   The robot's own position might be uncertain, and obstacle positions might also be uncertain.
+*   The planner aims to find a path that minimizes the **probability of collision** over the planning horizon. This often leads to more conservative paths that maintain greater safety margins around uncertain obstacles.
+
+### 3. Partially Observable Markov Decision Processes (POMDPs)
+
+For highly uncertain and dynamic environments, POMDPs provide a rigorous mathematical framework for sequential decision-making.
+*   The robot does not know the true state of the world perfectly but only receives noisy observations.
+*   The robot maintains a **belief state** (a probability distribution over all possible world states) and plans actions that optimize expected reward over future belief states.
+*   **Challenges:** POMDPs are computationally very challenging to solve for realistic robotic problems.
+
+---
+
+## Multi-Robot Planning and Human-Robot Collaboration
+
+Dynamic motion planning extends to scenarios involving multiple robots or human-robot co-existence.
+
+### 1. Multi-Robot Motion Planning
+
+When multiple robots operate in the same shared space, their motions must be coordinated to avoid collisions with each other and achieve individual or collective goals.
+*   **Centralized Planning:** A single planner computes trajectories for all robots simultaneously. Computationally intensive.
+*   **Decentralized Planning:** Each robot plans its own motion, treating other robots as moving obstacles and coordinating through communication. Requires efficient conflict resolution.
+
+### 2. Human-Robot Interaction-Aware Planning
+
+For robots operating alongside humans, motion planning must go beyond mere collision avoidance.
+*   **Socially Aware Navigation:** Robots should move in a way that is comfortable, predictable, and polite for humans (e.g., maintaining appropriate personal space, not cutting people off).
+*   **Intention-Aware Planning:** The robot's motion should signal its own intentions to humans and respond to human intentions.
+*   **Learning Human Motion Models:** Using machine learning to build predictive models of human movement patterns and preferences to facilitate smoother, more acceptable co-existence.
+
+Dynamic motion planning is a critical enabler for autonomous robots operating in the complex, unpredictable tapestry of human-centric environments. It's an area where robust algorithms, real-time computation, and sophisticated prediction capabilities converge to bring about safe and intelligent robotic autonomy.
+
+**Further Reading:**
+*   [Planning Algorithms](http://planning.cs.uiuc.edu/book.pdf) by Steven M. LaValle (Chapter 7 on Planning with Differential Constraints and Time)
+*   [ROS Navigation Stack (Local Planners)](http://wiki.ros.org/navigation) (Often uses DWA or TEB for dynamic obstacle avoidance)
+*   [Predicting Human Motion for Human-Robot Collaboration](https://www.youtube.com/watch?v=5rG4v0r4g6c) (Research Talk)
+*   [Dynamic Window Approach for Local Obstacle Avoidance](https://www.ijcai.org/Proceedings/17/IJCAI2017-106.pdf) (Research Paper)

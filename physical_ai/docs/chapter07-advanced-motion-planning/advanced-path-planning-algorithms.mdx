@@ -1,0 +1,105 @@
+---
+id: advanced-path-planning-algorithms
+title: "Advanced Path Planning Algorithms: Navigating Complex Spaces"
+---
+
+import Mermaid from '@theme/Mermaid';
+
+## Beyond Basic Search: The Need for Sophistication
+
+In Chapter 4, we introduced fundamental motion planning concepts, including graph search algorithms like A\* and sampling-based methods like RRT. While these algorithms are powerful for many scenarios, modern robotics often demands even greater sophistication to navigate highly complex, high-dimensional, and dynamic environments.
+
+Advanced path planning algorithms tackle challenges such as:
+*   **High-Dimensionality:** Robots with many degrees of freedom (e.g., humanoid robots, complex manipulators) have vast configuration spaces, making exhaustive search intractable.
+*   **Dynamic Environments:** Real-world environments are rarely static; obstacles (humans, other robots, moving furniture) change positions over time, requiring real-time re-planning.
+*   **Non-Holonomic Constraints:** Many robots cannot move in arbitrary directions (e.g., a car cannot move sideways without slipping). Planning must respect these movement limitations.
+*   **Differential Constraints:** The robot's motion is governed by its dynamics (velocity, acceleration limits), not just its geometric path.
+*   **Optimality and Smoothness:** Beyond finding *any* path, there's often a need for the *best* path—shortest, fastest, smoothest, or most energy-efficient.
+
+These advanced algorithms push the boundaries of what's possible, enabling robots to operate autonomously and intelligently in the most demanding scenarios. This module will delve into some of these more sophisticated techniques that empower robots to chart their course through intricate and unpredictable landscapes.
+
+<Mermaid chart={`
+graph TD;
+    A[Complex Environment] --> B{Robot Model (Kinematics/Dynamics)};
+    B --> C{Advanced Path Planning Algorithm};
+    C -->|Optimal/Feasible Path| D[Trajectory Generation];
+    D --> E[Robot Execution];
+
+    subgraph "Advanced Motion Planning Process"
+        C
+    end
+    style "Advanced Motion Planning Process" fill:#fffde7,stroke:#ffc107,stroke-width:2px
+`} />
+
+---
+
+## 1. Probabilistic Roadmaps (PRM and its Variants)
+
+Revisiting PRM, its strength lies in handling high-dimensional C-spaces by constructing a graph (roadmap) in two phases:
+1.  **Construction:** Randomly sample collision-free configurations and connect nearby samples if a collision-free path exists between them.
+2.  **Query:** Given start and goal configurations, connect them to the roadmap and use a graph search algorithm (e.g., Dijkstra's or A\*) to find a path.
+
+### PRM* and Lazy PRM
+
+*   **PRM\*:** An extension of PRM that guarantees **asymptotic optimality**. This means that given enough samples, the path found by PRM\* will converge to the true optimal path (e.g., shortest path). It achieves this by connecting samples to a larger set of neighbors (within a growing radius) and always selecting the lowest-cost path.
+*   **Lazy PRM:** A clever optimization. Instead of checking every potential connection for collisions during the roadmap construction phase, Lazy PRM defers collision checking until the query phase. Only the edges that are part of a candidate path are checked. If a collision is found, the problematic edge is removed, and the search continues for an alternative path. This can dramatically speed up computation, especially in environments with many narrow passages where collision checking is expensive.
+
+---
+
+## 2. Rapidly-exploring Random Trees (RRT and its Variants)
+
+RRT, like PRM, is a sampling-based method that is very effective in high-dimensional spaces. Its "rapidly-exploring" nature comes from biasing the growth of the tree towards unexplored regions of the C-space.
+
+### RRT* for Optimality
+
+Similar to PRM\*, **RRT\*** enhances the basic RRT algorithm to achieve asymptotic optimality. When a new sample is added to the tree, RRT\* not only connects it to its nearest neighbor but also considers rewiring existing parts of the tree.
+*   **Near Neighbors:** It searches for "near neighbors" within a certain radius of the new sample.
+*   **Parent Selection:** It selects the parent for the new sample that results in the lowest cost path from the root.
+*   **Rewiring:** It checks if connecting the new sample to its neighbors would create a lower-cost path for those neighbors from the root. If so, it rewires the tree, changing the parent of the affected neighbors. This continuous optimization allows RRT\* to improve the quality of the path as more samples are added.
+
+### RRT-Connect
+
+RRT-Connect speeds up pathfinding by growing two RRTs simultaneously: one from the start configuration and one from the goal configuration. The algorithm attempts to connect the two trees at each iteration. If the trees meet, a path is found. This bidirectional approach significantly reduces the search space and is very efficient for finding a first path.
+
+---
+
+## 3. Optimization-Based Planning (CHOMP, TrajOpt, SQP)
+
+Instead of searching a discrete graph or building a tree, **optimization-based planners** formulate motion planning as a continuous optimization problem. They start with an initial (potentially collision-prone) path and iteratively refine it to minimize a cost function while satisfying constraints.
+
+*   **Cost Function:** Typically includes terms for:
+    *   **Collision Avoidance:** Penalizes configurations too close to obstacles.
+    *   **Smoothness:** Penalizes jerky movements or sharp turns.
+    *   **Energy Consumption:** Penalizes high accelerations or torques.
+    *   **Goal Reaching:** Encourages the path to reach the target.
+*   **Constraints:** The robot's kinematics, dynamics, joint limits, and environmental boundaries.
+
+### Covariant Hamiltonian Optimization for Motion Planning (CHOMP)
+
+CHOMP is a gradient-based optimization algorithm that deforms an initial trajectory into a locally optimal, collision-free, and smooth trajectory. It works by computing gradients of the cost function (which includes collision costs) and iteratively moving the trajectory "downhill" in the cost landscape.
+
+### TrajOpt and Sequential Quadratic Programming (SQP)
+
+**TrajOpt** is a framework that uses **Sequential Quadratic Programming (SQP)**. SQP is a powerful numerical optimization method for solving non-linear problems with non-linear constraints. It iteratively approximates the non-linear problem with a series of quadratic programs, which are easier to solve. TrajOpt allows users to define complex costs and constraints (e.g., maintaining balance, specific contact forces during manipulation) and then uses SQP to find a trajectory that satisfies them. This approach is highly effective for tasks requiring fine-grained control and interaction with the environment.
+
+---
+
+## 4. Differential Kinematics and Control for Path Following
+
+For non-holonomic robots (like car-like robots or drones) where the robot cannot move in arbitrary directions instantly, planning must account for these constraints.
+
+### Pure Pursuit and Stanley Controller (Revisited)
+
+While discussed in Chapter 4, these controllers are often used *after* a path has been generated by an advanced planner. They provide the necessary steering commands to follow the path while respecting the robot's differential constraints.
+
+### Model Predictive Control (MPC) for Motion Planning
+
+MPC, also covered in Chapter 4, is increasingly used directly for motion planning in dynamic environments. It uses a robot's dynamic model to predict its future state over a short horizon and optimizes control inputs to avoid collisions and reach local goals. Because it re-solves the optimization problem at each time step, it inherently handles dynamic obstacles and can react in real-time.
+
+Advanced path planning algorithms are the bedrock of truly autonomous systems, enabling robots to navigate safely and efficiently through the complex and ever-changing tapestry of the real world. As computational power grows and algorithms mature, we can expect to see robots tackling even more intricate navigation and manipulation challenges.
+
+**Further Reading:**
+*   [Planning Algorithms](http://planning.cs.uiuc.edu/book.pdf) by Steven M. LaValle (Chapter 5 on Sampling-based Motion Planning)
+*   [The CHOMP Algorithm](https://sites.google.com/site/trajopt/) (Research page for TrajOpt and related optimization methods)
+*   [Model Predictive Control for Autonomous Driving](https://www.coursera.org/learn/intro-self-driving-cars) (Part of a self-driving car specialization, often covers MPC in depth)
+*   [Robot Motion Planning](https://www.youtube.com/watch?v=D-h52q4L7k8) (MIT OpenCourseWare Lecture)

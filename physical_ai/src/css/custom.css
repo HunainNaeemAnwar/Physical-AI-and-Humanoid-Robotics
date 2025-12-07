@@ -28,3 +28,30 @@
   --ifm-color-primary-lightest: #4fddbf;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
 }
+
+/* Customizations for Mermaid Diagrams */
+.docusaurus-highlighted-code-line {
+    /* To prevent issues with line highlighting in code blocks containing diagrams */
+    background-color: transparent; 
+}
+
+div.mermaid {
+  text-align: center; /* Center the diagram */
+  margin: 1.5em 0; /* Add some vertical spacing */
+  overflow-x: auto; /* Enable horizontal scrolling for large diagrams */
+  padding: 1em;
+  background-color: var(--ifm-code-background-color); /* Match code block background */
+  border-radius: var(--ifm-global-border-radius);
+}
+
+div.mermaid svg {
+  max-width: 100%; /* Ensure diagrams don't overflow */
+  height: auto; /* Maintain aspect ratio */
+  display: block; /* Remove extra space below svg */
+  margin: auto; /* Center the SVG within its container */
+}
+
+/* Dark mode specific adjustments for Mermaid */
+[data-theme='dark'] div.mermaid {
+  filter: invert(1) hue-rotate(180deg); /* Basic inversion for better dark mode visibility */
+}

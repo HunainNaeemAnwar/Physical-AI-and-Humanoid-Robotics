@@ -1,0 +1,93 @@
+---
+id: motion-planning
+title: "Motion Planning: Charting the Robot's Course"
+---
+
+import Mermaid from '@theme/Mermaid';
+
+## The Art of Robot Navigation
+
+A robot, regardless of its intelligence, is fundamentally a physical entity that must move through the real world. This movement isn't random; it's a carefully orchestrated sequence of actions to achieve a goal while respecting various constraints. **Motion planning** is the sub-field of robotics and artificial intelligence concerned with finding a sequence of valid movements (a **path** or **trajectory**) that takes a robot from a starting configuration to a target configuration.
+
+The "validity" of a movement is crucial. It means the path must avoid collisions with obstacles, respect the robot's physical limitations (e.g., joint limits, maximum speeds), and potentially optimize for certain criteria like shortest distance, minimum time, or energy efficiency. Motion planning is far more complex than simply finding the shortest line between two points because the robot is not a point; it has a physical shape, and its movement is governed by its **kinematics** and **dynamics**.
+
+The central challenge of motion planning lies in the **configuration space (C-space)**. The C-space represents all possible positions and orientations of the robot. Obstacles in the physical world "grow" into C-space obstacles, defining regions where the robot cannot exist. A motion planner's job is to find a continuous path for the robot through the "free C-space"—the regions not occupied by obstacles.
+
+Motion planning is essential for a wide range of robotic applications:
+*   **Autonomous Navigation:** Self-driving cars, drones, and delivery robots finding routes.
+*   **Robotic Manipulation:** Industrial arms reaching for and grasping objects without collision.
+*   **Humanoid Locomotion:** A bipedal robot walking without falling or bumping into things.
+*   **Surgical Robotics:** Precisely guiding instruments through confined spaces.
+
+This module will delve into the fundamental concepts and algorithms that allow robots to intelligently navigate complex environments.
+
+<Mermaid chart={`
+graph TD;
+    A[Start Configuration] -->|Find Valid Path| B(Path Planner);
+    B -->|Path (Sequence of States)| C(Trajectory Generator);
+    C -->|Trajectory (Time-Parameterized Path)| D(Controller);
+    D -->|Motor Commands| E[Robot Actuators];
+    E -->|Physical Movement| F[Goal Configuration];
+
+    subgraph "Motion Planning Pipeline"
+        B
+        C
+        D
+    end
+    style "Motion Planning Pipeline" fill:#fdf6e3,stroke:#e9b96e,stroke-width:2px
+`} />
+
+---
+
+## The Landscape of Motion Planning Algorithms
+
+Motion planning algorithms can be broadly categorized based on how they explore the C-space and represent the path.
+
+### 1. Sampling-Based Planners
+
+These planners work by randomly sampling points in the free C-space and connecting them to build a graph or tree. They are very effective for high-dimensional C-spaces (e.g., a robotic arm with many joints) where traditional grid-based methods become computationally intractable. They are often **probabilistically complete**, meaning that if a path exists, they will eventually find it, given enough time.
+
+*   **Rapidly-exploring Random Tree (RRT and RRT*):**
+    *   **RRT:** Starts at the robot's initial configuration and iteratively builds a tree by randomly picking a new sample point in C-space and trying to extend the tree towards it. If the connection is collision-free, the new point is added to the tree. This process continues until the tree reaches the goal region. RRT is known for its speed in exploring large, open spaces.
+    *   **RRT\*:** An extension of RRT that, in addition to finding a path, also *optimizes* it over time. When a new node is added, RRT\* checks if existing nodes can be re-wired to improve their cost to the root, leading to asymptotically optimal paths (i.e., given enough time, it will converge to the shortest path).
+
+*   **Probabilistic Roadmap (PRM):**
+    *   **PRM** constructs a roadmap of the C-space in two phases:
+        1.  **Construction Phase:** Randomly samples points in the free C-space (these are the "nodes" of the roadmap). Then, for each node, it tries to connect it to its nearest neighbors with straight-line paths (these are the "edges"). All connections are checked for collisions.
+        2.  **Query Phase:** Once the roadmap is built, given a start and goal configuration, it finds the nearest nodes in the roadmap and then uses a graph search algorithm (like A\*) to find a path between them.
+    *   PRM is good for multi-query scenarios (where the robot needs to plan many paths in the same environment) as the roadmap can be reused.
+
+### 2. Search-Based Planners (Grid-Based)
+
+These planners discretize the C-space into a grid (or graph) and then use graph search algorithms to find a path. They are **resolution complete**, meaning they will find a path if one exists within the given grid resolution.
+
+*   **Dijkstra's Algorithm:** Finds the shortest path between a starting node and all other nodes in a graph with non-negative edge weights.
+*   **A\* Search Algorithm:** A more efficient version of Dijkstra's. It uses a **heuristic function** to guide the search towards the goal. The heuristic estimates the cost from the current node to the goal. A\* guarantees finding the shortest path if the heuristic is admissible (never overestimates the cost to the goal). A\* is widely used in pathfinding for video games and many robotics applications for finding paths on grid maps.
+*   **D\* (Dynamic A\*):** An extension of A\* that can efficiently re-plan paths when the map changes (e.g., a new obstacle appears). It's crucial for dynamic environments where obstacles can move or new ones can emerge.
+
+---
+
+## Addressing Complexity: Sampling and Optimization
+
+The primary challenge in motion planning is the sheer size of the C-space, especially for robots with many degrees of freedom (DOF). A 7-DOF robotic arm, for example, has a C-space that is seven-dimensional. Visualizing or exhaustively searching such a space is impossible.
+
+### Collision Detection
+
+At the heart of all motion planners is an efficient **collision detection** module. This module takes a robot configuration and checks if any part of the robot (or its swept volume) is intersecting with any obstacle in the environment. Fast and accurate collision detection libraries (like FCL - Flexible Collision Library) are critical for making motion planning practical.
+
+### Optimizing Paths
+
+Once a path is found, it's often not the most efficient or smoothest. **Path optimization** techniques are used to improve the initial path.
+*   **Path Smoothing:** Removes unnecessary waypoints and sharp turns from the path, making it more feasible for a physical robot to follow. Techniques often involve B-splines or cubic splines to create smooth, continuous curves.
+*   **Shortcutting:** Iteratively tries to replace segments of a path with a straight line. If the straight line is collision-free and shorter, it replaces the segment, effectively "shortcutting" the path.
+
+### Trajectory Generation
+
+A path is merely a sequence of configurations. A **trajectory** adds the element of time to the path, specifying *when* the robot should be at each configuration and *how fast* it should be moving. Trajectory generation considers the robot's velocity, acceleration, and jerk limits to create a dynamically feasible and smooth motion profile. This ensures the robot can follow the path without violating its physical capabilities or causing excessive wear and tear.
+
+Motion planning is a computationally intensive but indispensable capability for autonomous robots. It allows them to navigate complex, obstacle-filled environments, turning high-level goals into safe, executable movements. As robots become more ubiquitous, sophisticated and efficient motion planning will continue to be a cornerstone of their intelligence.
+
+**Further Reading:**
+*   [Planning Algorithms](http://planning.cs.uiuc.edu/book.pdf) by Steven M. LaValle (A comprehensive textbook on motion planning)
+*   [OMPL (Open Motion Planning Library)](https://ompl.kavrakilab.org/) - A leading open-source library for motion planning.
+*   [The A\* Search Algorithm](https://www.redblobgames.com/pathfinding/a-star/introduction.html) (Introduction and visualization)

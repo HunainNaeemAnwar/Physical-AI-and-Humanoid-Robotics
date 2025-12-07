@@ -1,0 +1,111 @@
+---
+id: object-detection-and-tracking
+title: "Object Detection and Tracking: Identifying and Following What Matters"
+---
+
+import Mermaid from '@theme/Mermaid';
+
+## Focusing on the Important: Detection and Tracking
+
+In a robot's environment, not everything is equally important. While SLAM helps a robot build a general map, **object detection** allows it to pinpoint specific items of interest—people, vehicles, specific tools, or obstacles—within that environment. Once detected, **object tracking** enables the robot to follow the movement of these objects over time. Together, these capabilities are crucial for a robot to meaningfully interact with a dynamic world.
+
+Consider a self-driving car: it needs to detect other vehicles, pedestrians, cyclists, traffic signs, and lane markings. Then, it needs to track their movements to predict their future trajectories and react safely. A humanoid robot working in a factory might need to detect specific components on an assembly line and track them as they move. A robot navigating a crowded space needs to detect and track people to avoid collisions and maintain safe distances.
+
+The goal of object detection is to draw a **bounding box** around each instance of a target object in an image or point cloud, along with a label indicating its class (e.g., "person," "car," "cup"). Object tracking then takes these detections across a sequence of frames and links them, assigning a unique ID to each detected object and maintaining its state (position, velocity, etc.) over time.
+
+This module will delve into the powerful techniques, primarily driven by deep learning, that allow robots to not just "see" but to truly "understand" the individual entities within their visual field.
+
+<Mermaid chart={`
+graph TD;
+    A[Raw Sensor Data<br/>(Image/Point Cloud)] --> B{Object Detection Model};
+    B -->|Bounding Boxes + Class Labels| C{Object Tracking Algorithm};
+    C -->|Track IDs + State (Position, Velocity)| D[Robot Decision-Making];
+    D -->|Interaction/Navigation Commands| E(Actuators);
+
+    subgraph "Perception Pipeline"
+        A
+        B
+        C
+    end
+
+    style "Perception Pipeline" fill:#ebf5fb,stroke:#2e86c1,stroke-width:2px
+`} />
+
+---
+
+## The Evolution of Object Detection
+
+Early object detection methods were computationally expensive and less accurate. The advent of deep learning transformed the field, leading to rapid advancements.
+
+### 1. Traditional Approaches (Pre-Deep Learning)
+
+Before deep learning became dominant, object detection often involved a two-stage process:
+1.  **Feature Extraction:** Hand-crafted features (like HOG features for pedestrian detection) were extracted from various parts of an image.
+2.  **Classifier:** A machine learning classifier (like Support Vector Machine - SVM) was then trained on these features to distinguish between objects and non-objects.
+These methods were slow and less robust to variations in lighting, pose, and occlusion.
+
+### 2. Deep Learning for Detection: The Revolution
+
+Deep learning models, particularly **Convolutional Neural Networks (CNNs)**, have drastically improved object detection. They automatically learn relevant features from data. Modern detectors generally fall into two categories:
+
+*   **Two-Stage Detectors (e.g., R-CNN, Faster R-CNN):** These models first propose regions in the image that might contain an object (Region Proposal Network - RPN) and then classify and refine the bounding box for each proposed region.
+    *   **Pros:** Generally higher accuracy, especially for small objects or complex scenes.
+    *   **Cons:** Slower inference speeds, making them less suitable for real-time applications.
+
+*   **One-Stage Detectors (e.g., YOLO, SSD, RetinaNet):** These models predict bounding boxes and class probabilities directly from the image in a single pass.
+    *   **Pros:** Significantly faster inference speeds, making them ideal for real-time applications like autonomous driving.
+    *   **Cons:** Historically, slightly less accurate than two-stage detectors, especially for small objects, though this gap is rapidly closing.
+    *   **YOLO (You Only Look Once):** This is perhaps the most famous real-time object detector. It divides the image into a grid and each grid cell is responsible for detecting objects whose center falls within that cell. It simultaneously predicts multiple bounding boxes and class probabilities for each object. Successive versions (YOLOv3, YOLOv4, YOLOv5, YOLOv7, YOLOv8) have continuously improved speed and accuracy.
+
+<Mermaid chart={`
+graph LR
+    InputImage["Input Image"]
+
+    subgraph Two-Stage Detector (e.g., Faster R-CNN)
+        InputImage --> RegionProposal["Region Proposal Network (RPN)"]
+        RegionProposal --> ProposedRegions["Proposed Regions of Interest"]
+        ProposedRegions --> FeatureExtractor["Feature Extractor (CNN)"]
+        FeatureExtractor --> ClassifierReg("Classifier & Bounding Box Regressor")
+        ClassifierReg --> FinalDetections2["Final Detections"]
+    end
+
+    subgraph One-Stage Detector (e.g., YOLO)
+        InputImage --> SinglePassCNN["Single Pass CNN"]
+        SinglePassCNN --> DirectPredict("Direct Prediction of BBoxes & Classes")
+        DirectPredict --> FinalDetections1["Final Detections"]
+    end
+`} />
+
+---
+
+## Following the Flow: Object Tracking
+
+Once objects are detected in individual frames, the next step is to link them across time to understand their motion. This is **object tracking**.
+
+### 1. Tracking by Detection
+
+The most common approach in modern tracking systems is **tracking-by-detection**. This involves:
+1.  **Detection:** An object detector (like YOLO) is run on each frame of a video stream to get a set of new bounding box detections.
+2.  **Association:** Each new detection needs to be associated with an existing track. If a detection is close enough to an existing track's predicted position, and their features (e.g., color, shape) are similar, they are linked. This is often done using distance metrics (like Intersection over Union - IoU) or more sophisticated methods like the **Hungarian algorithm** for optimal assignment.
+3.  **State Estimation:** If a detection is successfully associated with a track, the track's state (position, velocity) is updated. If a detection cannot be associated, it might initiate a new track. If an existing track doesn't receive a detection for a few frames, it might be terminated (assuming the object has left the scene).
+
+### The Kalman Filter in Tracking
+
+The **Kalman Filter**, which we briefly encountered in sensor fusion, is a workhorse in object tracking. For each track, a separate Kalman filter can be maintained.
+*   It **predicts** the object's next position based on its past movement.
+*   When a new detection arrives, it **updates** the prediction, fusing the predicted state with the observed detection to get a more accurate estimate of the object's true position and velocity.
+This helps to smooth out noisy detections and predict an object's position even if it's temporarily occluded.
+
+### Multi-Object Tracking (MOT) Algorithms
+
+When tracking multiple objects, algorithms like **SORT (Simple Online and Realtime Tracking)** and **DeepSORT** are widely used.
+*   **SORT:** A simple yet effective algorithm that uses a Kalman filter for state estimation and the Hungarian algorithm for data association (matching detections to existing tracks). It's "simple" and "online" because it processes frames sequentially and doesn't look ahead.
+*   **DeepSORT:** An extension of SORT that incorporates deep learning features (specifically, a re-identification CNN) to improve association accuracy. This helps to handle occlusions better and to distinguish between similar-looking objects. If two objects cross paths, DeepSORT can use visual features to correctly re-identify them after they reappear.
+
+Object detection and tracking are critical enabling technologies for dynamic robot behaviors. They allow robots to understand not just *what* is in their environment, but *who* or *what* is moving, *where* they are going, and *how* to interact with them safely and intelligently.
+
+**Further Reading:**
+*   [YOLO (Official Website)](https://pjreddie.com/darknet/yolo/) - Learn about the original YOLO framework.
+*   [Real-time Object Detection with YOLO](https://www.youtube.com/watch?v=HXvj_T33r4A) (YouTube Tutorial)
+*   [DeepSORT: Simple Online and Realtime Tracking with a Deep Association Metric](https://arxiv.org/abs/1703.07402) (Research Paper)
+*   [A Comprehensive Guide to Object Detection and Tracking](https://www.v7labs.com/blog/object-detection-vs-object-tracking-a-comprehensive-guide) (V7 Labs Blog)

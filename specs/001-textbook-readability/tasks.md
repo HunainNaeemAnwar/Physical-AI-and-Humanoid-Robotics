@@ -5,74 +5,136 @@
 **Spec**: specs/001-textbook-readability/spec.md
 **Plan**: specs/001-textbook-readability/plan.md
 
-## Phase 1: Setup (Project Initialization)
+## Phase 0: Setup & Foundation
 
-- [ ] T001 Initialize Docusaurus project at project root with name "physical_ai"
-- [ ] T002 Configure Docusaurus `docusaurus.config.js` with basic settings (project name, tagline)
-- [ ] T003 Create initial content directory structure (`docs/chapter1`, `docs/chapter2`, etc.)
+### Task 0.1: Project Initialization
 
-## Phase 2: Foundational (Blocking Prerequisites)
+- [x] T001 Docusaurus project create karo `physical_ai/`
+- [x] T002 Docusaurus project create karo `physical_ai/`
+- [x] T003 Dependencies install (Mermaid, html2pdf, search-local) `physical_ai/package.json`
+- [x] T004 Dependencies install (Mermaid, html2pdf, search-local) `physical_ai/package.json`
 
-- [ ] T004 Research and implement Docusaurus PDF export solution (e.g., plugin configuration)
-- [ ] T005 Research and implement Docusaurus HTML export solution (e.g., plugin configuration)
-- [ ] T006 Research and implement Docusaurus search functionality (e.g., plugin configuration)
+### Task 0.2: Content Structure Setup
 
-## Phase 3: User Story 1 - Understand Core Concepts [P1]
+- [x] T005 15 chapter folders create `physical_ai/docs/chapter{1..15}`
+- [x] T006 Har chapter ke 3–5 module templates create `physical_ai/docs/chapterX/moduleY.mdx` (placeholders)
+- [x] T007 Frontmatter templates apply `physical_ai/docs/chapterX/moduleY.mdx` (config default frontmatter)
+- [x] T008 Navigation mapping document banao `physical_ai/sidebars.js` (update existing logic)
+- [x] T009 Sidebar update karo `physical_ai/sidebars.js` (verify auto-generated structure)
 
-*Goal*: Readers easily grasp fundamental concepts through clear, simple explanations.
-*Independent Test*: A reader can explain fundamental concepts after reading relevant sections.
+## Phase 1: Core Chapter Development
 
-- [ ] T007 [P] [US1] Create `docs/chapter1/module1.mdx` with initial conceptual explanations
-- [ ] T008 [P] [US1] Draft content for `docs/chapter1/module1.mdx` adhering to clarity and conciseness
-- [ ] T009 [P] [US1] Integrate external links and glossaries into `docs/chapter1/module1.mdx`
-- [ ] T010 [P] [US1] Create `docs/chapter2/module1.mdx` with initial conceptual explanations
-- [ ] T011 [P] [US1] Draft content for `docs/chapter2/module1.mdx` adhering to clarity and conciseness
-- [ ] T012 [P] [US1] Integrate external links and glossaries into `docs/chapter2/module1.mdx`
-<!-- Repeat for all 12-15 chapters and 3-5 modules per chapter -->
+- [x] T010 [P] [US1] 3 modules likho `physical_ai/docs/chapter1/module{1..3}.mdx`
+- [x] T011 [P] [US2] 2 Mermaid diagrams add karo `physical_ai/docs/chapter1/moduleX.mdx`
+- [x] T012 [P] [US1] 4 modules likho `physical_ai/docs/chapter2/module{1..4}.mdx`
+- [x] T013 [P] [US2] ASCII diagram add karo `physical_ai/docs/chapter2/moduleX.mdx`
+- [x] T014 [P] [US1] Chapter 3 (Sensors & Perception) ke modules likho `physical_ai/docs/chapter3/module{1..5}.mdx`
+- [x] T015 [P] [US1] Chapter 4 (Control Systems) ke modules likho `physical_ai/docs/chapter4/module{1..5}.mdx`
+- [x] T016 [P] [US1] Chapter 5 (Humanoid Design) ke modules likho `physical_ai/docs/chapter5/module{1..5}.mdx`
+- [x] T017 [P] [US2] 5–7 diagrams add karo `physical_ai/docs/chapter{3..5}/moduleX.mdx`
 
-## Phase 4: User Story 2 - Visualize Workflows and Architectures [P1]
+## Phase 2: Advanced Topics
 
-*Goal*: Readers visually comprehend complex workflows and architectures via text-based diagrams.
-*Independent Test*: A reader can trace a robot's process by following a diagram in a chapter.
+### Task 2.1: Chapters 6–8 Development
 
-- [ ] T013 [P] [US2] Create Mermaid diagram for a core concept in `docs/chapter1/module1.mdx`
-- [ ] T014 [P] [US2] Create ASCII flowchart for a core concept in `docs/chapter1/module2.mdx`
-- [ ] T015 [P] [US2] Integrate diagrams into relevant content files (e.g., `docs/chapter1/module1.mdx`)
-<!-- Repeat for all relevant diagrams across all chapters/modules -->
+- [ ] T018 [P] [US1] Chapter 6: AI-Hardware Integration ke modules likho `physical_ai/docs/chapter6/module{1..5}.mdx`
+- [ ] T019 [P] [US1] Chapter 7: Motion Planning ke modules likho `physical_ai/docs/chapter7/module{1..5}.mdx`
+- [ ] T020 [P] [US1] Chapter 8: Human-Robot Interaction ke modules likho `physical_ai/docs/chapter8/module{1..5}.mdx`
+- [ ] T021 [P] [US2] Har chapter main relevant diagrams add karo `physical_ai/docs/chapter{6..8}/moduleX.mdx`
 
-## Phase 5: User Story 3 - Navigate and Access Content [P2]
+### Task 2.2: Chapters 9–11 Development
 
-*Goal*: Users can easily find topics, browse chapters, and export content for offline reading.
-*Independent Test*: A user can find information using search and export a chapter to PDF.
+- [ ] T022 [P] [US1] Chapter 9: Computer Vision ke modules likho `physical_ai/docs/chapter9/module{1..5}.mdx`
+- [ ] T023 [P] [US1] Chapter 10: NLP ke modules likho `physical_ai/docs/chapter10/module{1..5}.mdx`
+- [ ] T024 [P] [US1] Chapter 11: Reinforcement Learning ke modules likho `physical_ai/docs/chapter11/module{1..5}.mdx`
+- [ ] T025 [P] [US2] Har chapter main relevant diagrams add karo `physical_ai/docs/chapter{9..11}/moduleX.mdx`
 
-- [ ] T016 [P] [US3] Configure Docusaurus sidebar navigation (`sidebars.js`) for all chapters and modules
-- [ ] T017 [P] [US3] Test Docusaurus site navigation thoroughly
-- [ ] T018 [P] [US3] Verify PDF export functionality
-- [ ] T019 [P] [US3] Verify HTML export functionality
-- [ ] T020 [P] [US3] Test search functionality on the Docusaurus site
+## Phase 3: Applications & Conclusion
 
-## Final Phase: Polish & Cross-Cutting Concerns
+### Task 3.1: Chapters 12–14 Development
 
-- [ ] T021 Review all content for terminology and style consistency
-- [ ] T022 Conduct Flesch-Kincaid readability checks across all modules
-- [ ] T023 Perform a final review of all text-based diagrams for correctness
-- [ ] T024 Resolve "Performance Goals" clarification from `plan.md` (Research Task)
-- [ ] T025 Final deployment readiness check and documentation
+- [ ] T026 [P] [US1] Chapter 12: Industrial Applications ke modules likho `physical_ai/docs/chapter12/module{1..5}.mdx`
+- [ ] T027 [P] [US1] Chapter 13: Healthcare Robotics ke modules likho `physical_ai/docs/chapter13/module{1..5}.mdx`
+- [ ] T028 [P] [US1] Chapter 14: Future Trends ke modules likho `physical_ai/docs/chapter14/module{1..5}.mdx`
+- [ ] T029 [P] [US2] Har chapter main relevant diagrams add karo `physical_ai/docs/chapter{12..14}/moduleX.mdx`
+
+### Task 3.2: Chapter 15 – Complete Workflow
+
+- [ ] T030 [P] [US1] 3 modules likho `physical_ai/docs/chapter15/module{1..3}.mdx`
+- [ ] T031 [P] [US2] End-to-end Mermaid flowchart add karo `physical_ai/docs/chapter15/moduleX.mdx`
+
+## Phase 4: Enhancement & Polish
+
+### Task 4.1: Cross-Chapter Consistency Check
+
+- [ ] T032 Review all modules for Terminology consistency `physical_ai/docs/**/*.mdx`
+- [ ] T033 Review all modules for Cross-references check `physical_ai/docs/**/*.mdx`
+- [ ] T034 Review all modules for Tone and difficulty uniform `physical_ai/docs/**/*.mdx`
+- [ ] T035 Review all modules for Technical contradictions remove `physical_ai/docs/**/*.mdx`
+
+### Task 4.2: Diagram Creation & Placement
+
+- [ ] T036 Mermaid diagrams generate (review all) `physical_ai/docs/**/*.mdx`
+- [ ] T037 ASCII diagrams create (review all) `physical_ai/docs/**/*.mdx`
+- [ ] T038 Diagrams proper locations par insert karo (verify placement) `physical_ai/docs/**/*.mdx`
+
+### Task 4.3: Interactive Elements
+
+- [ ] T039 Custom components create `physical_ai/src/components/`
+- [ ] T040 Quiz components add `physical_ai/src/components/`, `physical_ai/docs/**/*.mdx`
+- [ ] T041 Glossary tooltips add `physical_ai/src/components/`, `physical_ai/docs/**/*.mdx`
+- [ ] T042 TOC configure `physical_ai/docusaurus.config.js`
+- [ ] T043 Previous/Next navigation optimize `physical_ai/docusaurus.config.js`
+
+## Phase 5: Testing & Deployment
+
+### Task 5.1: Local Testing
+
+- [ ] T044 Build test `cd physical_ai && npm run build`
+- [ ] T045 Navigation check `cd physical_ai && npm start` (visual inspection)
+- [ ] T046 Responsive layout verify `cd physical_ai && npm start` (browser developer tools)
+- [ ] T047 Diagram rendering verify `cd physical_ai && npm start` (visual inspection)
+
+### Task 5.2: Readability Testing
+
+- [ ] T048 2 sample chapters test karwao (review feedback) `physical_ai/docs/chapterX/moduleY.mdx`
+- [ ] T049 Feedback apply karo `physical_ai/docs/chapterX/moduleY.mdx`
+- [ ] T050 Final proofreading `physical_ai/docs/**/*.mdx`
+
+### Task 5.3: Deployment Preparation
+
+- [ ] T051 Deployment config set (`url`, `baseUrl`, `editUrl`) `physical_ai/docusaurus.config.js`
+- [ ] T052 Export formats create (PDF, HTML) `cd physical_ai && npm run build` (verify output)
+- [ ] T053 Final production build `cd physical_ai && npm run build`
+
+## Phase 6: Documentation & Handoff
+
+### Task 6.1: Project Documentation
+
+- [ ] T054 README `physical_ai/README.md`
+- [ ] T055 CONTRIBUTING `physical_ai/CONTRIBUTING.md`
+- [ ] T056 STYLE-GUIDE `physical_ai/STYLE-GUIDE.md`
+- [ ] T057 AUTHORS `physical_ai/AUTHORS.md`
+
+### Task 6.2: Final Review
+
+- [ ] T058 Constitution compliance (verify against `.specify/memory/constitution.md`)
+- [ ] T059 Word count verify (manual check or script)
+- [ ] T060 Final approval (user confirmation)
 
 ## Dependencies
 
+*   Phase 0 must be completed before Phase 1.
 *   Phase 1 must be completed before Phase 2.
-*   Phase 2 must be completed before Phases 3, 4, and 5 can begin independently.
-*   Phases 3, 4, and 5 can be executed in parallel after Phase 2.
-*   Final Phase can begin after Phases 3, 4, and 5 are substantially complete.
+*   Phase 2 must be completed before Phase 3.
+*   Phase 3 must be completed before Phase 4.
+*   Phase 4 must be completed before Phase 5.
+*   Phase 5 must be completed before Phase 6.
 
 ## Parallel Execution Examples
 
-### Example 1 (After Phase 2 completion)
--   **Task A (Content Drafting)**: A writer drafts text for `docs/chapter3/module1.mdx` (TXXX [P] [US1])
--   **Task B (Diagram Creation)**: An artist creates a Mermaid diagram for `docs/chapter1/module2.mdx` (TXXX [P] [US2])
--   **Task C (Navigation Configuration)**: A developer configures the sidebar for `docs/chapter5` (TXXX [P] [US3])
+The new structure is heavily sequential, with many dependencies between sub-tasks. Parallelism will be limited mostly within detailed content creation and diagram generation across different chapters/modules.
 
 ## Implementation Strategy
 
-The implementation will follow an MVP-first approach, prioritizing User Story 1 and 2 (P1) to establish the core content and visual aids. Subsequent user stories (P2) will enhance navigation and export capabilities. Delivery will be incremental, with each phase producing a testable increment of the Docusaurus site.
+The implementation will follow a highly sequential, step-by-step approach as outlined by the granular tasks. Each task is designed to be small and verifiable. Prioritization within phases will focus on completing foundational work before content. The user will be involved in validation steps where visual inspection or content review is required.
