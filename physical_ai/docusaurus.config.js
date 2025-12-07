@@ -51,6 +51,9 @@ const config = {
           // Remove this to remove the "edit this page" links.
           editUrl:
             'https://github.com/facebook/docusaurus/tree/main/packages/create-docusaurus/templates/shared/',
+          
+          routeBasePath: '/docs', 
+          includeCurrentVersion: true,
         },
         blog: {
           showReadingTime: true,
@@ -81,6 +84,17 @@ const config = {
         hashed: true,
       },
     ],
+    [
+      '@docusaurus/plugin-client-redirects',
+      {
+        redirects: [
+          {
+            to: '/docs/chapter01-introduction/what-is-physical-ai',
+            from: '/docs/intro',
+          },
+        ],
+      },
+    ],
   ],
 
   themeConfig:
@@ -92,11 +106,7 @@ const config = {
         respectPrefersColorScheme: true,
       },
       navbar: {
-        title: 'Physical AI and Humanoid Robotics Textbook',
-        logo: {
-          alt: 'My Site Logo',
-          src: 'img/logo.svg',
-        },
+        title: 'Physical AI',
         items: [
           {
             type: 'docSidebar',
@@ -104,14 +114,8 @@ const config = {
             position: 'left',
             label: 'Launch Book',
           },
-          {to: '/blog', label: 'Blog', position: 'left'},
           {
             type: 'search', // Add this line for the search bar
-            position: 'right',
-          },
-          {
-            href: 'https://github.com/HunainNaeemAnwar',
-            label: 'GitHub',
             position: 'right',
           },
         ],
@@ -120,41 +124,15 @@ const config = {
         style: 'dark',
         links: [
           {
-            title: 'Docs',
+            title: 'My Profiles',
             items: [
               {
-                label: 'Tutorial',
-                to: '/docs/intro',
-              },
-            ],
-          },
-          {
-            title: 'Community',
-            items: [
-              {
-                label: 'Stack Overflow',
-                href: 'https://stackoverflow.com/questions/tagged/docusaurus',
-              },
-              {
-                label: 'Discord',
-                href: 'https://discordapp.com/invite/docusaurus',
-              },
-              {
-                label: 'X',
-                href: 'https://x.com/docusaurus',
-              },
-            ],
-          },
-          {
-            title: 'More',
-            items: [
-              {
-                label: 'Blog',
-                to: '/blog',
+                label: 'LinkedIn',
+                href: 'https://www.linkedin.com/in/hunainnaeemanwar/',
               },
               {
                 label: 'GitHub',
-                href: 'https://github.com/facebook/docusaurus',
+                href: 'https://github.com/HunainNaeemAnwar',
               },
             ],
           },

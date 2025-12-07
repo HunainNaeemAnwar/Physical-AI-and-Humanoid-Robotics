@@ -55,3 +55,9 @@ div.mermaid svg {
 [data-theme='dark'] div.mermaid {
   filter: invert(1) hue-rotate(180deg); /* Basic inversion for better dark mode visibility */
 }
+
+.navbar__title {
+  font-size: 1.5rem; /* Make it larger */
+  font-weight: 900; /* Make it extra bold */
+  margin-right: 1.5rem; /* Add gap to the right */
+}
