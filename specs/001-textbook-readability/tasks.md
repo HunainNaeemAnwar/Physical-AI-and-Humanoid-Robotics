@@ -7,7 +7,7 @@
 
 ## Phase 1: Setup (Project Initialization)
 
-- [ ] T001 Initialize Docusaurus project at project root
+- [ ] T001 Initialize Docusaurus project at project root with name "physical_ai"
 - [ ] T002 Configure Docusaurus `docusaurus.config.js` with basic settings (project name, tagline)
 - [ ] T003 Create initial content directory structure (`docs/chapter1`, `docs/chapter2`, etc.)
 
